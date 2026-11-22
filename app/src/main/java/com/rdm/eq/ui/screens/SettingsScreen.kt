@@ -136,7 +136,7 @@ fun SettingsScreen(c: EqController, u: UpdateManager, onOpenAbout: () -> Unit) {
                         Button(onClick = { u.check(manual = true) }, enabled = ust !is UpdateState.Checking && ust !is UpdateState.Downloading) { Text("Check for Updates") }
                         OutlinedButton(onClick = onOpenAbout) { Text("About RDM Eq") }
                     }
-                    ToggleRow("Check automatically", "When the app opens, at most every 12 hours. Uses the internet only to read GitHub Releases.", auto, u::setAutoCheck)
+                    ToggleRow("Check automatically", "When the app opens, at most every 12 hours. Uses the internet only to check for updates.", auto, u::setAutoCheck)
                     ToggleRow("Include beta versions", "Also offer pre-release versions. Leave off for stable updates only.", beta, u::setIncludeBeta)
                 }
             }
