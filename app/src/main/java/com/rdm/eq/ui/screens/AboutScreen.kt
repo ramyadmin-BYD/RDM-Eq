@@ -149,9 +149,8 @@ private fun AboutInfoCard(modifier: Modifier) {
         Text("RDM Eq ${BuildConfig.VERSION_NAME}")
         Text(
             "A 10-band equalizer for BYD DiLink 5 / 5.1. The equalizer works fully offline. " +
-                "The internet is used only to check GitHub for RDM Eq updates — no analytics, ads or accounts.",
+                "The internet is used only to check for RDM Eq updates — no analytics, ads or accounts.",
             color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium,
         )
-        Text("Updates: github.com/${BuildConfig.UPDATE_REPO}/releases", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
