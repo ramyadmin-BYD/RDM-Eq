@@ -22,6 +22,11 @@ Package `com.rdm.eq`. Kotlin, Jetpack Compose. minSdk 28 · targetSdk 35 · Grad
 - `applicationId` and the signing key must never change.
 - Version lives only in `version.properties`; `VERSION_CODE` must increase every release.
 
+## The car (verified 2026-11-12, details in RDM-EV-Monitor `docs/COMPATIBILITY.md`)
+- BYD Song L DiLink 5.0, Android 12L (API 32), screen 1920×1080 at 240 dpi = **1280×720 dp**.
+- Hardware: Qualcomm SoC, platform `lahaina` (Snapdragon 888 / SM8350 family; exact model unconfirmed, check `adb shell getprop ro.soc.model`), arm64 (`arm64-v8a`), CAN FD bus.
+- No Android Automotive library (`android.car` absent); BYD SDK reads are signature-locked to BYD apps.
+
 ## How to work
 - Change only what the task asks. No refactors unless asked.
 - Don't read files unrelated to the task.
