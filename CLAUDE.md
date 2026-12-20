@@ -8,7 +8,7 @@ Package `com.rdm.eq`. Kotlin, Jetpack Compose. minSdk 28 · targetSdk 35 · Grad
 - `audio/`, `dsp/` – audio-effect engine, 10 points → 31-band curve
 - `service/` – background service / audio session tracking
 - `data/`, `model/` – presets and settings
-- `update/` – in-app updates from GitHub Releases (this repo)
+- `update/` – in-app updates from GitHub Releases (`RDM-Eq-releases` for the bridge build and later builds)
 - `ui/` – Compose screens
 - `testplayer/` – separate diagnostic test-player app
 - UI/presets mirror RDM Player's equalizer: see `docs/EQUALIZER_SYNC.md` before changing them.

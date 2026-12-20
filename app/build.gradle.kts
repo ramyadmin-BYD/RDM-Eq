@@ -14,7 +14,7 @@ val appVersionCode = (findProperty("versionCodeOverride") as String?)?.toInt() ?
 val appVersionName = (findProperty("versionNameOverride") as String?) ?: versionProps.getProperty("VERSION_NAME")
 
 // GitHub repository that hosts releases. The in-app updater reads its public release list (no token).
-val updateRepo = "ramyadmin-BYD/RDM-Eq"
+val updateRepo = "ramyadmin-BYD/RDM-Eq-releases"
 
 val keystoreProps = Properties().apply {
     val f = rootProject.file("keystore.properties")
