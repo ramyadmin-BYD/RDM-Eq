@@ -9,16 +9,14 @@ tells Android which audio session it is playing on. Spotify and most music playe
 > **Read [COMPATIBILITY_REPORT.md](COMPATIBILITY_REPORT.md) before installing.** It explains what works,
 > what was tested, what cannot be tested without the car, and a 20-minute test plan for the vehicle.
 
-## Files
+## Source and downloads
 
-| File | What it is |
-|---|---|
-| `../Deliverables/RDM-Eq-1.0.0-release.apk` | **Install this in the car.** Signed release build, 2.2 MB. |
-| `../Deliverables/RDM-Eq-1.0.0-debug.apk` | Debug build (separate app id `com.rdm.eq.debug`, has an adb test hook). For testing only. |
-| `../Deliverables/RDM-Test-Player-diagnostic.apk` | Optional: a tiny "media app" that plays noise and announces its session, to prove cross-app processing on any unit. |
-| `app/` | RDM Eq source (Kotlin, Jetpack Compose). |
-| `testplayer/` | Source of the diagnostic test player. |
-| `keystore/rdm-eq-release.jks` + `keystore.properties` | Release signing key. **Back these up**: see "Signing" below. |
+`ramyadmin-BYD/RDM-Eq` is the **public source repository** and hosts the public GitHub Releases used by the in-app updater. The source `main` at `a336f49` declares version 1.3.0 (version code 5) in [version.properties](version.properties).
+
+[Latest published release v1.3.0](https://github.com/ramyadmin-BYD/RDM-Eq/releases/tag/v1.3.0) was published on 2026-11-09 (UTC). For installation, download `RDM-Eq-1.3.0.apk` from that release. It also lists `SHA256SUMS.txt` and the updater manifest `rdm-eq-update.json`. The source and public release metadata were checked on 2026-12-20. APK contents, signing and vehicle behavior were not independently checked during this documentation review.
+
+- `app/` contains the equalizer source. Use the debug build for development and testing.
+- `testplayer/` contains the separate diagnostic audio-session app.
 
 ## Features
 
@@ -76,9 +74,9 @@ compileSdk/targetSdk 35, **minSdk 28** (Android 9, required for the Dynamics Pro
 
 ## Updates and releases
 
-- Releases: https://github.com/ramyadmin-BYD/RDM-Eq/releases
+- Downloads and updater releases: [RDM Eq GitHub Releases](https://github.com/ramyadmin-BYD/RDM-Eq/releases).
 - How to publish a new version: [RELEASING.md](RELEASING.md) (one command: `scripts/release.sh`).
-- Updating from **1.0.0**: install 1.1.0 once by hand (it has no updater yet). It installs over 1.0.0 and keeps presets.
+- Updating from **1.0.0**: that version has no in-app updater. Download the published APK and install it manually. Versions **1.1.0 and later** can use **Check for Updates**.
 - Android **always asks the user to confirm** an update; apps can't install themselves silently. The first time, Android also asks
   you to allow RDM Eq to "install unknown apps". If a BYD firmware hides that setting, install the APK from the release page via USB instead.
 
@@ -88,19 +86,14 @@ See [docs/PLAY_PROTECT.md](docs/PLAY_PROTECT.md) for why, what 1.2.0 changed, an
 
 ## Signing
 
-The release APK is signed with `keystore/rdm-eq-release.jks`. The passwords are in `keystore.properties`.
-**Android only installs an update over an existing app if it is signed with the same key.** Keep both files
-in a safe place outside this folder (e.g. a password manager plus a backup drive). If the key is lost,
-you must uninstall RDM Eq and reinstall it, which loses your presets unless you exported them first.
-
-To release an update: raise `versionCode` and `versionName` in `app/build.gradle.kts`, then run `./gradlew :app:assembleRelease`.
+Android requires the update APK to match the installed app's package and signing certificate. Export your presets before any uninstall. Maintainers should follow [RELEASING.md](RELEASING.md) for signing, versioning through `version.properties` and publishing. Keep signing material outside the public repository.
 
 ## Installing on the BYD DiLink 5 head unit
 
 BYD does not officially support installing your own apps. The routes below are reported by owners and vary by firmware.
 None of them were verified on a real car for this project.
 
-1. **Park the car.** Copy `RDM-Eq-1.0.0-release.apk` to a FAT32/exFAT USB stick.
+1. **Park the car.** Copy `RDM-Eq-1.3.0.apk` from the [published release](https://github.com/ramyadmin-BYD/RDM-Eq/releases/tag/v1.3.0) to a FAT32/exFAT USB stick.
 2. Plug it into a USB-A data port and open the APK from DiLink's file manager / media browser.
    If DiLink asks, allow that app to install unknown apps.
 3. If the file manager won't open APKs, owners report two other routes:
